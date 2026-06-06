@@ -119,7 +119,7 @@ def plot_dose_response(
     y_fit = model.predict_from_theta(x_curve, theta)
     y_init = model.predict_from_theta(x_curve, theta0)
 
-    fig, ax = plt.subplots(figsize=(12, 5.5), dpi=120)
+    fig, ax = plt.subplots(figsize=(8.5, 4.2), dpi=120)
     ax.scatter(
         x, y_obs, color="#2563eb", s=90, zorder=3,
         edgecolors="white", linewidths=0.8, label="Datos experimentales",
@@ -138,7 +138,7 @@ def plot_dose_response(
     ax.grid(True, which="both", alpha=0.45, linestyle="-", linewidth=0.5)
     ax.legend(loc="upper right", framealpha=0.95, fontsize=11)
     ax.set_ylim(bottom=0)
-    fig.subplots_adjust(left=0.08, right=0.98, top=0.92, bottom=0.12)
+    fig.subplots_adjust(left=0.10, right=0.96, top=0.90, bottom=0.15)
     return fig
 
 
@@ -261,9 +261,11 @@ def render_results_tab(
         "Escala logaritmica en el eje X (habitual en farmacologia). "
         "La linea verde discontinua muestra la prediccion con los parametros iniciales de la IA."
     )
-    fig = plot_dose_response(x, y_obs, model, result.theta, theta0)
-    st.pyplot(fig, use_container_width=True)
-    plt.close(fig)
+    col_plot, _ = st.columns([3, 1])
+    with col_plot:
+        fig = plot_dose_response(x, y_obs, model, result.theta, theta0)
+        st.pyplot(fig, use_container_width=True)
+        plt.close(fig)
 
     st.markdown("#### Tabla de residuos")
     st.caption(
